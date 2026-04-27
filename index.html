@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TransForming Video Intake</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">TransForming</p>
+          <h1 id="app-title">Video intake</h1>
+          <p class="summary">
+            Add a video file to preview it and confirm its details before the next processing step.
+          </p>
+        </div>
+
+        <div class="intake-layout">
+          <section class="upload-panel" aria-labelledby="upload-title">
+            <div
+              class="drop-zone"
+              id="dropZone"
+              tabindex="0"
+              role="button"
+              aria-labelledby="upload-title"
+              aria-describedby="upload-help"
+            >
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Zm2.5-.7a.7.7 0 0 0-.7.7v9c0 .39.31.7.7.7h11a.7.7 0 0 0 .7-.7v-9a.7.7 0 0 0-.7-.7h-11Zm3 2.45 5 2.75-5 2.75v-5.5Z"/>
+                </svg>
+              </div>
+              <h2 id="upload-title">Drop a video here</h2>
+              <p id="upload-help">or browse for an MP4, MOV, WebM, AVI, or MKV file.</p>
+              <button class="primary-action" type="button" id="browseButton">Choose video</button>
+              <input id="videoInput" type="file" accept="video/*" hidden>
+            </div>
+          </section>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-header">
+              <div>
+                <p class="eyebrow">Preview</p>
+                <h2 id="preview-title">No video selected</h2>
+              </div>
+              <button class="ghost-action" type="button" id="clearButton" hidden>Clear</button>
+            </div>
+
+            <div class="video-frame" id="videoFrame">
+              <p>Select a video to see it here.</p>
+              <video id="videoPreview" controls hidden></video>
+            </div>
+
+            <dl class="details-grid" aria-label="Video details">
+              <div>
+                <dt>File name</dt>
+                <dd id="fileName">-</dd>
+              </div>
+              <div>
+                <dt>Size</dt>
+                <dd id="fileSize">-</dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd id="fileType">-</dd>
+              </div>
+              <div>
+                <dt>Duration</dt>
+                <dd id="fileDuration">-</dd>
+              </div>
+            </dl>
+
+            <div class="processing-panel" aria-live="polite">
+              <button class="primary-action" type="button" id="analyzeButton" disabled>
+                Run pose detection
+              </button>
+              <p class="processing-status" id="processingStatus">
+                Select a video to enable backend analysis.
+              </p>
+              <pre class="result-output" id="resultOutput" hidden></pre>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
