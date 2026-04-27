@@ -1,1 +1,4 @@
-\uploads
+__pycache__/
+.cache/
+models/*.task
+uploads/*

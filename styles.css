@@ -193,6 +193,7 @@ button:focus-visible {
 }
 
 .video-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   display: grid;
@@ -216,6 +217,14 @@ button:focus-visible {
   height: 100%;
   object-fit: contain;
   background: #101714;
+}
+
+.video-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .details-grid {
